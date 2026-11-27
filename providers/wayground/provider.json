@@ -1,0 +1,25 @@
+{
+  "id": "wayground",
+  "name": "Wayground",
+  "icon": "zap",
+  "hosts": ["wayground.com", "quizizz.com"],
+  "paths": [],
+  "exclude": ["/(admin|create|dashboard|library)(/|$)"],
+  "frames": false,
+  "types": ["single", "multi", "text", "essay"],
+  "media": { "image": true, "audio": false, "video": false },
+  "hint": "Wayground, formerly Quizizz, asks timed questions. Pick the most likely answer.",
+  "samples": {
+    "match": [
+      "https://wayground.com/join/game/123",
+      "https://quizizz.com/join/quiz/abc/start",
+      "https://www.wayground.com/quiz/abc"
+    ],
+    "reject": [
+      "https://wayground.com/admin/quiz/abc",
+      "https://quizizz.com/create/quiz",
+      "https://notwayground.com/join",
+      "https://wayground.com.evil.net/join"
+    ]
+  }
+}

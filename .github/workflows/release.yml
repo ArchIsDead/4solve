@@ -1,0 +1,22 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/index.mjs
+      - run: node tools/check.mjs
+      - run: test "v$(jq -r .version manifest.json)" = "$GITHUB_REF_NAME"
+      - run: zip -r "4solve-$GITHUB_REF_NAME.zip" manifest.json icons src providers LICENSE README.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: 4solve-*.zip
+          generate_release_notes: true

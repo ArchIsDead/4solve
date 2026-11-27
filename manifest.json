@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "4Solve",
+  "version": "1.0.0",
+  "description": "Open Source Quiz&Forms Solver Tool",
+  "minimum_chrome_version": "130",
+  "homepage_url": "https://github.com/ArchIsDead/4solve",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "4Solve",
+    "default_popup": "src/ui/ui.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "commands": {
+    "solve": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Solve this page"
+    },
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Toggle 4Solve on this site"
+    }
+  },
+  "host_permissions": [
+    "*://docs.google.com/*",
+    "*://*.docs.google.com/*",
+    "*://quizizz.com/*",
+    "*://*.quizizz.com/*",
+    "*://wayground.com/*",
+    "*://*.wayground.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/*",
+        "providers/*"
+      ],
+      "matches": [
+        "*://docs.google.com/*",
+        "*://*.docs.google.com/*",
+        "*://quizizz.com/*",
+        "*://*.quizizz.com/*",
+        "*://wayground.com/*",
+        "*://*.wayground.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
+}

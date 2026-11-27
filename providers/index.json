@@ -1,0 +1,63 @@
+[
+  {
+    "id": "gforms",
+    "name": "Google Forms",
+    "icon": "file-text",
+    "hosts": [
+      "docs.google.com"
+    ],
+    "paths": [
+      "^docs\\.google\\.com/forms/"
+    ],
+    "exclude": [
+      "/edit(/|$)",
+      "/formResponse$",
+      "/viewanalytics",
+      "/preview$"
+    ],
+    "frames": false,
+    "types": [
+      "single",
+      "multi",
+      "dropdown",
+      "scale",
+      "text",
+      "number",
+      "essay",
+      "date",
+      "time"
+    ],
+    "media": {
+      "image": true,
+      "audio": false,
+      "video": false
+    },
+    "hint": "Answers come from a Google Form. Grid questions arrive as one question per row, with the columns as options. Linear scales and star ratings are scale questions."
+  },
+  {
+    "id": "wayground",
+    "name": "Wayground",
+    "icon": "zap",
+    "hosts": [
+      "wayground.com",
+      "quizizz.com"
+    ],
+    "paths": [],
+    "exclude": [
+      "/(admin|create|dashboard|library)(/|$)"
+    ],
+    "frames": false,
+    "types": [
+      "single",
+      "multi",
+      "text",
+      "essay"
+    ],
+    "media": {
+      "image": true,
+      "audio": false,
+      "video": false
+    },
+    "hint": "Wayground, formerly Quizizz, asks timed questions. Pick the most likely answer."
+  }
+]

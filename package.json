@@ -1,0 +1,12 @@
+{
+  "name": "4solve",
+  "version": "1.0.0",
+  "description": "Open Source Quiz&Forms Solver Tool",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "index": "node tools/index.mjs",
+    "check": "node tools/check.mjs"
+  }
+}

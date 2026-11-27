@@ -1,0 +1,25 @@
+{
+  "id": "gforms",
+  "name": "Google Forms",
+  "icon": "file-text",
+  "hosts": ["docs.google.com"],
+  "paths": ["^docs\\.google\\.com/forms/"],
+  "exclude": ["/edit(/|$)", "/formResponse$", "/viewanalytics", "/preview$"],
+  "frames": false,
+  "types": ["single", "multi", "dropdown", "scale", "text", "number", "essay", "date", "time"],
+  "media": { "image": true, "audio": false, "video": false },
+  "hint": "Answers come from a Google Form. Grid questions arrive as one question per row, with the columns as options. Linear scales and star ratings are scale questions.",
+  "samples": {
+    "match": [
+      "https://docs.google.com/forms/d/e/1FAIpQLSfabc/viewform",
+      "https://docs.google.com/forms/u/0/d/e/1FAIpQLSfabc/viewform?usp=pp_url"
+    ],
+    "reject": [
+      "https://docs.google.com/forms/d/1abc/edit",
+      "https://docs.google.com/document/d/1abc/edit",
+      "https://notdocs.google.com/forms/d/e/1/viewform",
+      "https://docs.google.com.evil.net/forms/d/e/1/viewform",
+      "https://docs.google.com/forms/d/e/1/formResponse"
+    ]
+  }
+}
