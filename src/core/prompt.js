@@ -8,7 +8,8 @@ const RULE = {
   number: 'text with digits only',
   essay: 'text with a written answer',
   date: 'text as YYYY-MM-DD, followed by a space and HH:MM when the question also asks for a time',
-  time: 'text as HH:MM in 24 hour format, HH:MM:SS for a duration'
+  time: 'text as HH:MM in 24 hour format, HH:MM:SS for a duration',
+  point: 'x and y of the center of the correct answer on the attached screenshot, each a number from 0 to 1 measured from the top left corner, and text with the answer words'
 }
 
 const TONE = { plain: 'plain and direct', casual: 'casual', formal: 'formal and complete', detailed: 'detailed with reasons' }
@@ -27,6 +28,7 @@ export const system = ({ provider, kinds, response: r, profile, site, media }) =
     'Reply with one JSON object and nothing else.',
     'Shape: {"answers":[{"id":"q1","choice":[2]},{"id":"q2","text":"..."}]}',
     'Options are numbered from 1. choice holds option numbers. text holds written answers.',
+    ...(kinds.includes('point') ? ['Point answers look like {"id":"q1","x":0.42,"y":0.63,"text":"answer words"}.'] : []),
     schema,
     'Answer every id you are given and never add ids. When unsure, give the most likely answer.',
     `Write text answers in ${lang}.`

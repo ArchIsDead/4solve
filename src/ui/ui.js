@@ -387,15 +387,16 @@ const behaviorView = async el => {
       [
         { k: 'on', t: 'toggle', p: 'on', h: 'master switch', re: true },
         { k: 'mode', t: 'select', p: 'mode', o: [['fill', 'fill the page'], ['show', 'show answers only']] },
-        { k: 'auto', t: 'toggle', p: 'auto', h: 'solve each new question by itself' },
+        { k: 'auto', t: 'toggle', p: 'auto', h: 'solve each new question by itself, off means the icon or a hotkey starts it' },
+        { k: 'batch', t: 'select', p: 'batch', o: [['all', 'all questions in one prompt'], ['each', 'one prompt per question'], ['chunk', 'groups of chunk size']] },
+        { k: 'chunk', t: 'number', p: 'chunk', min: 1, max: 100, h: 'questions per prompt when batch is chunk' },
         { k: 'delayMin', t: 'number', p: 'delay.0', min: 0, h: 'ms before an answer is applied' },
         { k: 'delayMax', t: 'number', p: 'delay.1', min: 0, h: 'ms' },
         { k: 'cache', t: 'toggle', p: 'cache', h: 'reuse answers for repeated questions' },
         { k: 'update', t: 'toggle', p: 'update', h: 'check github for a new version every 12 hours' },
         { k: 'hotkey.solve', t: 'key', p: 'keys.solve', h: 'in-page key, needs a modifier, esc clears' },
         { k: 'hotkey.toggle', t: 'key', p: 'keys.toggle', h: 'turns the current provider on or off' },
-        { k: 'overlay.on', t: 'toggle', p: 'overlay.on' },
-        { k: 'overlay.button', t: 'toggle', p: 'overlay.button', h: 'floating solve button' },
+        { k: 'overlay.style', t: 'select', p: 'overlay.style', o: [['full', 'icon and log'], ['icon', 'icon only, says done'], ['none', 'hidden']], h: 'hidden still works with hotkeys and auto' },
         { k: 'overlay.pos', t: 'select', p: 'overlay.pos', o: POS },
         { k: 'overlay.seconds', t: 'number', p: 'overlay.seconds', min: 1, max: 60 }
       ],
@@ -491,6 +492,7 @@ const siteView = (el, id) => {
         { k: 'profile', t: 'select', p: 'profile', o: [['', 'use active'], ...Object.entries(S.ai.profiles).map(([k, v]) => [k, v.name || k])] },
         { k: 'mode', t: 'select', p: 'mode', o: [['', 'inherit'], ['fill', 'fill the page'], ['show', 'show answers only']] },
         { k: 'auto', t: 'select', p: 'auto', o: [['', 'inherit'], ['on', 'on'], ['off', 'off']] },
+        { k: 'batch', t: 'select', p: 'batch', o: [['', 'inherit'], ['all', 'all in one prompt'], ['each', 'one prompt per question'], ['chunk', 'groups of chunk size']] },
         { k: 'prompt', t: 'area', p: 'prompt', rows: 5, h: 'extra instructions for this provider only' }
       ],
       root,

@@ -31,10 +31,12 @@ const state = async href => {
   const e = effective(s, p)
   const pr = e.profile
   return {
-    provider: { id: p.id, name: p.name },
+    provider: { id: p.id, name: p.name, needs: p.needs || [] },
     on: isOn(s, p, new URL(href).hostname),
     mode: e.mode,
     auto: e.auto,
+    batch: e.batch,
+    chunk: e.chunk,
     keys: s.global.keys,
     delay: s.global.delay,
     overlay: s.global.overlay,
@@ -55,11 +57,12 @@ const flip = async href => {
   return !site.on
 }
 
-chrome.runtime.onMessage.addListener((m, _from, reply) => {
+chrome.runtime.onMessage.addListener((m, from, reply) => {
   const job = {
     state: () => state(m.href),
     solve: () => solve(m),
     test: () => probe(m.id),
+    capture: async () => ({ ok: true, url: await chrome.tabs.captureVisibleTab(from.tab.windowId, { format: 'jpeg', quality: 90 }) }),
     toggle: async () => ({ ok: true, on: await flip(m.href) }),
     update: async () => ({ ok: true, found: await check() }),
     log: () => log(m.level, m.text)

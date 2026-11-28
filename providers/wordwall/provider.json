@@ -1,0 +1,27 @@
+{
+  "id": "wordwall",
+  "name": "Wordwall",
+  "icon": "globe",
+  "hosts": ["wordwall.net"],
+  "paths": ["^wordwall\\.net/([a-z]{2}(-[a-z]+)?/)?(resource|play|embed)/"],
+  "exclude": [],
+  "frames": true,
+  "types": ["point"],
+  "media": { "image": true, "audio": false, "video": false },
+  "needs": ["image"],
+  "hint": "Wordwall draws the whole game on a canvas. The screenshot shows one quiz screen with a question and several answer boxes. Point at the center of the correct answer box.",
+  "samples": {
+    "match": [
+      "https://wordwall.net/resource/28113256/esl/simple-past-regular-or-irregular",
+      "https://wordwall.net/es/resource/28113256/esl/simple-past-regular-or-irregular",
+      "https://wordwall.net/play/28113256/123/456",
+      "https://wordwall.net/embed/c8581e2478dd466d90623bedc1e1b491"
+    ],
+    "reject": [
+      "https://wordwall.net/community",
+      "https://wordwall.net/account/login",
+      "https://notwordwall.net/resource/1/x",
+      "https://wordwall.net.evil.net/resource/1/x"
+    ]
+  }
+}

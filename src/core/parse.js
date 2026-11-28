@@ -26,8 +26,18 @@ const picks = (q, v) => {
   return out
 }
 
+const unit = v => {
+  const n = Number(v)
+  if (!Number.isFinite(n)) return NaN
+  return Math.min(1, Math.max(0, n > 1 && n <= 100 ? n / 100 : n))
+}
+
 const shape = (q, a) => {
   const why = typeof a.why === 'string' ? a.why : ''
+  if (q.kind === 'point') {
+    const [x, y] = Array.isArray(a.point) ? a.point.map(unit) : [unit(a.x), unit(a.y)]
+    return Number.isFinite(x) && Number.isFinite(y) ? { point: [x, y], text: String(a.text ?? ''), why } : null
+  }
   if (CHOICE.has(q.kind)) {
     let c = picks(q, a.choice ?? a.answer ?? a.text)
     if (q.kind !== 'multi' && q.kind !== 'order') c = c.slice(0, 1)

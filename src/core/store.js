@@ -40,6 +40,8 @@ export const effective = (s, p) => {
     site,
     profile: s.ai.profiles[id] || s.ai.profiles.default,
     mode: site.mode || s.global.mode,
+    batch: site.batch || s.global.batch,
+    chunk: s.global.chunk,
     auto: site.auto ? site.auto === 'on' : s.global.auto,
     response: s.response,
     types: p.types.filter(k => site.types[k] !== false)

@@ -1,21 +1,33 @@
-import { press, fill, sleep, first } from '../../src/kit/dom.js'
+import { press, fill, sleep, first, shown } from '../../src/kit/dom.js'
 import { part } from './scan.js'
 import { S } from './selectors.js'
 
 const on = el => el.getAttribute('aria-checked') === 'true'
+
 const put = (el, rx, v) => {
   const i = part(el, rx)
   if (i) fill(i, String(v))
   return !!i
 }
 
-const pick = async (box, rx) => {
-  const o = [...box.querySelectorAll('[role="option"]')].find(x => rx.test(x.getAttribute('data-value') || x.textContent))
-  if (!o) return false
+const choose = async (box, o) => {
+  const v = o.getAttribute('data-value')
   press(box)
-  await sleep(200)
+  for (let i = 0; i < 8; i++) {
+    await sleep(120)
+    const live = [...document.querySelectorAll('[role="option"]')].filter(x => x.getAttribute('data-value') === v && shown(x))
+    if (live.length) {
+      press(live[live.length - 1])
+      return true
+    }
+  }
   press(o)
   return true
+}
+
+const meridiem = async (box, rx) => {
+  const o = [...box.querySelectorAll('[role="option"]')].find(x => rx.test(x.getAttribute('data-value') || x.textContent.trim()))
+  return o ? choose(box, o) : false
 }
 
 const clock = async (el, t) => {
@@ -23,12 +35,11 @@ const clock = async (el, t) => {
   if (!m) return false
   const h = Number(m[1])
   const box = first(S.list, el)
-  if (box && /^(am|pm)$/i.test([...box.querySelectorAll('[role="option"]')].map(x => x.textContent.trim()).join('').slice(0, 2))) {
-    put(el, S.part.hour, String(h % 12 || 12))
-    await pick(box, h >= 12 ? /^pm$/i : /^am$/i)
-  } else put(el, S.part.hour, String(h).padStart(2, '0'))
+  const twelve = box && [...box.querySelectorAll('[role="option"]')].some(x => /^(am|pm)$/i.test(x.getAttribute('data-value') || ''))
+  put(el, S.part.hour, twelve ? String(h % 12 || 12) : String(h).padStart(2, '0'))
   put(el, S.part.minute, m[2])
   if (m[3]) put(el, S.part.second, m[3])
+  if (twelve) await meridiem(box, h >= 12 ? /^pm$/i : /^am$/i)
   return true
 }
 
@@ -57,11 +68,7 @@ export const apply = async (q, a) => {
   }
   if (q.kind === 'dropdown') {
     const o = q.options[a.choice?.[0]]
-    if (!o) return false
-    press(q.box)
-    await sleep(200)
-    press(o.el)
-    return true
+    return o ? choose(q.box, o.el) : false
   }
   if (!a.text) return false
   if (q.kind === 'date') return day(q, a.text)

@@ -20,6 +20,8 @@ export const solve = async ({ href, questions }) => {
   const e = effective(s, p)
   const pr = e.profile
   ready(pr)
+  const lack = (p.needs || []).filter(n => !pr.caps[n])
+  if (lack.length) throw new Error(`${p.name} needs ${lack.join(' and ')} support in the AI profile`)
   const keys = Object.fromEntries(questions.map(q => [q.id, hash(p.id + q.kind + q.text + q.options.join('|'))]))
   const plain = q => !q.media.length
   const hits = s.global.cache ? await cacheGet(Object.values(keys)) : {}
@@ -38,6 +40,7 @@ export const solve = async ({ href, questions }) => {
           media.push({ ...(await loadMedia(m, pr.maxMb)), type: m.type, label })
           labels[q.id].push(label)
         } catch (err) {
+          if ((p.needs || []).includes(m.type)) throw new Error(`${label}: ${err.message}`)
           notes.push(`${label}: ${err.message}`)
         }
       }

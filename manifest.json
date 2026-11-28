@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "4Solve",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open Source Quiz&Forms Solver Tool",
   "minimum_chrome_version": "130",
   "homepage_url": "https://github.com/ArchIsDead/4solve",
@@ -29,7 +29,8 @@
     "storage",
     "scripting",
     "tabs",
-    "alarms"
+    "alarms",
+    "activeTab"
   ],
   "optional_host_permissions": [
     "*://*/*"
@@ -54,7 +55,9 @@
     "*://quizizz.com/*",
     "*://*.quizizz.com/*",
     "*://wayground.com/*",
-    "*://*.wayground.com/*"
+    "*://*.wayground.com/*",
+    "*://wordwall.net/*",
+    "*://*.wordwall.net/*"
   ],
   "web_accessible_resources": [
     {
@@ -68,7 +71,9 @@
         "*://quizizz.com/*",
         "*://*.quizizz.com/*",
         "*://wayground.com/*",
-        "*://*.wayground.com/*"
+        "*://*.wayground.com/*",
+        "*://wordwall.net/*",
+        "*://*.wordwall.net/*"
       ],
       "use_dynamic_url": true
     }

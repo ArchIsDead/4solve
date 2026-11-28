@@ -59,5 +59,30 @@
       "video": false
     },
     "hint": "Wayground, formerly Quizizz, asks timed questions. Pick the most likely answer."
+  },
+  {
+    "id": "wordwall",
+    "name": "Wordwall",
+    "icon": "globe",
+    "hosts": [
+      "wordwall.net"
+    ],
+    "paths": [
+      "^wordwall\\.net/([a-z]{2}(-[a-z]+)?/)?(resource|play|embed)/"
+    ],
+    "exclude": [],
+    "frames": true,
+    "types": [
+      "point"
+    ],
+    "media": {
+      "image": true,
+      "audio": false,
+      "video": false
+    },
+    "needs": [
+      "image"
+    ],
+    "hint": "Wordwall draws the whole game on a canvas. The screenshot shows one quiz screen with a question and several answer boxes. Point at the center of the correct answer box."
   }
 ]

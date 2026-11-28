@@ -5,6 +5,8 @@ export const S = {
   check: ['div[role="checkbox"]'],
   group: ['div[role="radiogroup"]', 'div[role="group"]'],
   cell: '[role="radio"], [role="checkbox"]',
+  rowName: ['.wzWPxe'],
+  ends: ['.g4s2gf'],
   list: ['div[role="listbox"]'],
   choice: ['div[role="option"]'],
   area: ['textarea'],

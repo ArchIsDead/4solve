@@ -1,4 +1,4 @@
-export const KINDS = ['single', 'multi', 'dropdown', 'scale', 'order', 'text', 'number', 'essay', 'date', 'time']
+export const KINDS = ['single', 'multi', 'dropdown', 'scale', 'order', 'text', 'number', 'essay', 'date', 'time', 'point']
 
 export const PROFILE = {
   name: 'default',
@@ -23,7 +23,7 @@ export const PROFILE = {
   system: { mode: 'append', text: '' }
 }
 
-export const SITE = { on: true, off: [], types: {}, profile: '', mode: '', auto: '', prompt: '' }
+export const SITE = { on: true, off: [], types: {}, profile: '', mode: '', auto: '', batch: '', prompt: '' }
 
 export const DEFAULTS = {
   v: 1,
@@ -31,11 +31,13 @@ export const DEFAULTS = {
     on: true,
     mode: 'fill',
     auto: false,
+    batch: 'all',
+    chunk: 5,
     update: true,
     keys: { solve: '', toggle: '' },
     delay: [400, 1200],
     cache: true,
-    overlay: { on: true, button: true, pos: 'br', seconds: 4 }
+    overlay: { style: 'full', pos: 'br', seconds: 4 }
   },
   response: { lang: '', tone: 'plain', essay: [80, 160], short: true, why: false, extra: '' },
   ai: { active: 'default', profiles: { default: PROFILE } },
