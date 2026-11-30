@@ -35,6 +35,35 @@
     "hint": "Answers come from a Google Form. Grid questions arrive as one question per row, with the columns as options. Linear scales and star ratings are scale questions."
   },
   {
+    "id": "moodle",
+    "name": "Moodle",
+    "icon": "folder",
+    "hosts": [],
+    "custom": true,
+    "testHosts": [
+      "moodle.example.edu"
+    ],
+    "paths": [
+      "/mod/quiz/attempt\\.php$"
+    ],
+    "exclude": [],
+    "frames": false,
+    "types": [
+      "single",
+      "multi",
+      "dropdown",
+      "text",
+      "number",
+      "essay"
+    ],
+    "media": {
+      "image": true,
+      "audio": false,
+      "video": false
+    },
+    "hint": "Moodle quiz from a school course. Answer precisely. Matching and gap questions arrive one choice at a time with the surrounding text."
+  },
+  {
     "id": "wayground",
     "name": "Wayground",
     "icon": "zap",

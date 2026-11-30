@@ -28,6 +28,8 @@ export const setPath = (o, p, v) => {
   k.reduce((n, x) => (n[x] ??= {}), o)[last] = v
 }
 
+export const extraHosts = s => Object.fromEntries(Object.entries(s.sites).map(([id, v]) => [id, v.hosts || []]))
+
 export const isOn = (s, p, host) => {
   const site = merge(SITE, s.sites[p.id])
   return s.global.on && site.on && (!host || !site.off.some(h => hostMatches(host, h)))

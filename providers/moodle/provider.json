@@ -1,0 +1,26 @@
+{
+  "id": "moodle",
+  "name": "Moodle",
+  "icon": "folder",
+  "hosts": [],
+  "custom": true,
+  "testHosts": ["moodle.example.edu"],
+  "paths": ["/mod/quiz/attempt\\.php$"],
+  "exclude": [],
+  "frames": false,
+  "types": ["single", "multi", "dropdown", "text", "number", "essay"],
+  "media": { "image": true, "audio": false, "video": false },
+  "hint": "Moodle quiz from a school course. Answer precisely. Matching and gap questions arrive one choice at a time with the surrounding text.",
+  "samples": {
+    "match": [
+      "https://moodle.example.edu/mod/quiz/attempt.php?attempt=12&cmid=3",
+      "https://lms.moodle.example.edu/moodle/mod/quiz/attempt.php?attempt=1"
+    ],
+    "reject": [
+      "https://moodle.example.edu/mod/quiz/review.php?attempt=12",
+      "https://moodle.example.edu/course/view.php?id=2",
+      "https://notmoodle.example.edu.evil.net/mod/quiz/attempt.php",
+      "https://example.edu/mod/quiz/attempt.php"
+    ]
+  }
+}

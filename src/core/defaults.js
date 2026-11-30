@@ -23,7 +23,7 @@ export const PROFILE = {
   system: { mode: 'append', text: '' }
 }
 
-export const SITE = { on: true, off: [], types: {}, profile: '', mode: '', auto: '', batch: '', prompt: '' }
+export const SITE = { on: true, off: [], hosts: [], types: {}, profile: '', mode: '', auto: '', batch: '', prompt: '' }
 
 export const DEFAULTS = {
   v: 1,
@@ -34,6 +34,7 @@ export const DEFAULTS = {
     batch: 'all',
     chunk: 5,
     update: true,
+    autosync: false,
     keys: { solve: '', toggle: '' },
     delay: [400, 1200],
     cache: true,

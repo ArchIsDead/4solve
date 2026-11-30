@@ -16,8 +16,17 @@ let last = ''
 let href = ''
 let timer
 
-const load = async id => {
+const patch = (S, hot) => {
+  for (const [k, v] of Object.entries(hot || {})) {
+    const cur = S[k]
+    if (Array.isArray(cur) ? Array.isArray(v) && v.every(x => typeof x === 'string') : typeof cur === 'string' && typeof v === 'string') S[k] = v
+  }
+}
+
+const load = async (id, hot) => {
   const base = chrome.runtime.getURL(`providers/${id}/`)
+  const sel = await import(base + 'selectors.js')
+  patch(sel.S, hot)
   const [scan, apply] = await Promise.all([import(base + 'scan.js'), import(base + 'apply.js')])
   return { id, scan: scan.scan, apply: apply.apply, fingerprint: scan.fingerprint }
 }
@@ -30,7 +39,7 @@ const refresh = async () => {
     mod = null
     return
   }
-  if (mod?.id !== st.provider.id) mod = await load(st.provider.id)
+  if (mod?.id !== st.provider.id) mod = await load(st.provider.id, st.hot)
   ui.mount(st.overlay)
 }
 

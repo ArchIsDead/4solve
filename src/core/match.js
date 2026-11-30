@@ -2,7 +2,12 @@ export const hostMatches = (host, rule) => host === rule || host.endsWith('.' + 
 
 const hit = (list, s) => (list || []).some(r => new RegExp(r).test(s))
 
-export const forUrl = (list, href) => {
+export const cleanHost = s => {
+  const h = String(s).trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#]/)[0].split(':')[0]
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h) ? h : ''
+}
+
+export const forUrl = (list, href, extra = {}) => {
   let u
   try {
     u = new URL(href)
@@ -11,7 +16,7 @@ export const forUrl = (list, href) => {
   }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return null
   const at = u.hostname + u.pathname
-  return list.find(p => p.hosts.some(h => hostMatches(u.hostname, h)) && (!p.paths?.length || hit(p.paths, at)) && !hit(p.exclude, at)) || null
+  return list.find(p => [...p.hosts, ...(extra[p.id] || [])].some(h => hostMatches(u.hostname, h)) && (!p.paths?.length || hit(p.paths, at)) && !hit(p.exclude, at)) || null
 }
 
 export const hash = str => {

@@ -18,7 +18,7 @@ export const build = async () => {
   const match = hosts.flatMap(h => [`*://${h}/*`, `*://*.${h}/*`])
   const manifest = await json('manifest.json')
   manifest.host_permissions = match
-  manifest.web_accessible_resources = [{ resources: ['src/*', 'providers/*'], matches: match, use_dynamic_url: true }]
+  manifest.web_accessible_resources = [{ resources: ['src/*', 'providers/*'], matches: ['<all_urls>'], use_dynamic_url: true }]
   return { list, manifest }
 }
 

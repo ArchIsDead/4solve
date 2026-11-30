@@ -1,4 +1,4 @@
-import { load, effective } from './store.js'
+import { load, effective, extraHosts } from './store.js'
 import { providers } from './registry.js'
 import { forUrl, hash } from './match.js'
 import { system, user } from './prompt.js'
@@ -15,7 +15,7 @@ const ready = p => {
 
 export const solve = async ({ href, questions }) => {
   const [s, list] = await Promise.all([load(), providers()])
-  const p = forUrl(list, href)
+  const p = forUrl(list, href, extraHosts(s))
   if (!p) throw new Error('no provider for this page')
   const e = effective(s, p)
   const pr = e.profile

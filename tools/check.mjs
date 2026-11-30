@@ -2,13 +2,14 @@ import { readdir, readFile, access } from 'node:fs/promises'
 import { spawnSync } from 'node:child_process'
 import { build } from './index.mjs'
 import { KINDS, PROFILE } from '../src/core/defaults.js'
-import { forUrl, hostMatches } from '../src/core/match.js'
+import { forUrl, hostMatches, cleanHost } from '../src/core/match.js'
 import { parse } from '../src/core/parse.js'
 import { system, user } from '../src/core/prompt.js'
 import { request, read, fill } from '../src/core/formats.js'
 import { normalize, merge } from '../src/core/store.js'
 import { names } from '../src/ui/icons.js'
-import { newer } from '../src/core/update.js'
+import { newer, blobSha } from '../src/core/update.js'
+import { crc32, zip } from '../src/core/zip.js'
 import { PRESETS } from '../src/core/presets.js'
 import { chord, valid } from '../src/kit/keys.js'
 
@@ -38,6 +39,8 @@ const { list, manifest } = await build()
 const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/
 const REQ = ['provider.json', 'selectors.js', 'scan.js', 'apply.js']
 
+const extra = Object.fromEntries(list.filter(p => p.custom).map(p => [p.id, p.testHosts || []]))
+
 for (const p of list) {
   const own = await readdir(new URL(`providers/${p.id}/`, root))
   for (const f of REQ) ok(own.includes(f), `${p.id}: missing ${f}`)
@@ -45,23 +48,25 @@ for (const p of list) {
   ok(raw.id === p.id, `${p.id}: id must equal the folder name`)
   ok(typeof raw.name === 'string' && raw.name, `${p.id}: name`)
   ok(names.includes(raw.icon), `${p.id}: icon ${raw.icon} is not in src/ui/icons.js`)
-  ok(Array.isArray(raw.hosts) && raw.hosts.length && raw.hosts.every(h => HOST.test(h)), `${p.id}: hosts must be bare lowercase domains`)
+  ok(Array.isArray(raw.hosts) && (raw.hosts.length || raw.custom) && raw.hosts.every(h => HOST.test(h)), `${p.id}: hosts must be bare lowercase domains, or empty with custom true`)
+  ok(!raw.custom || (raw.testHosts?.length && raw.testHosts.every(h => HOST.test(h))), `${p.id}: custom providers need testHosts`)
   ok(Array.isArray(raw.types) && raw.types.length && raw.types.every(k => KINDS.includes(k)), `${p.id}: types must come from ${KINDS.join(' ')}`)
   ok(['image', 'audio', 'video'].every(k => typeof raw.media?.[k] === 'boolean'), `${p.id}: media needs image audio video booleans`)
   ok((raw.needs || []).every(n => raw.media?.[n] === true), `${p.id}: needs must be media the provider supports`)
   ok([...(raw.paths || []), ...(raw.exclude || [])].every(regex), `${p.id}: bad regex in paths or exclude`)
   ok(raw.samples?.match?.length && raw.samples?.reject?.length, `${p.id}: samples.match and samples.reject are required`)
-  for (const u of raw.samples?.match || []) ok(forUrl(list, u)?.id === p.id, `${p.id}: should match ${u}`)
-  for (const u of raw.samples?.reject || []) ok(forUrl(list, u)?.id !== p.id, `${p.id}: should reject ${u}`)
+  for (const u of raw.samples?.match || []) ok(forUrl(list, u, extra)?.id === p.id, `${p.id}: should match ${u}`)
+  for (const u of raw.samples?.reject || []) ok(forUrl(list, u, extra)?.id !== p.id, `${p.id}: should reject ${u}`)
 }
 
 ok((await rd('providers/index.json')) === JSON.stringify(list, null, 2) + '\n', 'providers/index.json is stale, run node tools/index.mjs')
 const m = JSON.parse(await rd('manifest.json'))
 ok(JSON.stringify(m.host_permissions) === JSON.stringify(manifest.host_permissions), 'manifest hosts are stale, run node tools/index.mjs')
-ok((await rd('README.md')) === '# 4ndra\n', 'README.md must be exactly "# 4ndra"')
+const readme = await rd('README.md')
+ok(readme.startsWith('# 4ndra\n\nIn Progress..\n'), 'README.md must start with the 4ndra title and In Progress..')
 
 const has = p => access(new URL(p, root)).then(() => true, () => false)
-const files = [...(await walk('src/')), ...(await walk('providers/')), ...(await walk('tools/')), 'manifest.json']
+const files = [...(await walk('src/')), ...(await walk('providers/')), ...(await walk('tools/')), 'manifest.json', 'README.md']
 if (await has('PROMPT.md')) files.push('PROMPT.md')
 const DASH = String.fromCharCode(0x2014)
 for (const f of files) {
@@ -134,6 +139,12 @@ ok(request({ ...merge(PROFILE, PRESETS[0].patch), key: 'k' }, 's', 'u', []).url 
 ok(chord({ key: 's', code: 'KeyS', altKey: true }) === 'Alt+S' && chord({ key: 'S', code: 'KeyS', altKey: true, shiftKey: true }) === 'Alt+Shift+S', 'chord')
 ok(chord({ key: 'Shift', code: 'ShiftLeft', shiftKey: true }) === '' && valid('Ctrl+Alt+K') && !valid('S') && !valid(''), 'chord rules')
 ok(JSON.parse(await rd('manifest.json')).description === 'Open Source Quiz&Forms Solver Tool', 'manifest description')
+ok(crc32(new TextEncoder().encode('123456789')) === 0xcbf43926, 'crc32')
+ok((await blobSha(new TextEncoder().encode('hello\n'))) === 'ce013625030ba8dba906f756967f9e9ca394464a', 'git blob sha')
+const z = zip([{ path: 'a/b.txt', bytes: new TextEncoder().encode('hi') }])
+ok(z[0] === 0x50 && z[1] === 0x4b && z[z.length - 22] === 0x50 && z[z.length - 21] === 0x4b && z[z.length - 20] === 5, 'zip layout')
+ok(cleanHost(' HTTPS://Moodle.School.edu:8443/my/ ') === 'moodle.school.edu' && cleanHost('localhost') === '' && cleanHost('a b.c') === '', 'cleanHost')
+ok(forUrl(list, 'https://lms.school.edu/mod/quiz/attempt.php?a=1', { moodle: ['school.edu'] })?.id === 'moodle' && forUrl(list, 'https://lms.school.edu/mod/quiz/attempt.php?a=1')?.id !== 'moodle', 'custom hosts')
 ok(merge({ a: { b: 1 } }, { a: { c: 2 } }).a.b === 1, 'merge')
 
 if (fails.length) {
